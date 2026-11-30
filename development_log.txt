@@ -692,4 +692,7 @@
 - `Dental_Panoramic_Reader#15` Hugging Face Space 배포 검토: 신규 `Write` 권한 토큰 로컬 로그인(`chemahc94`) 후 `HfApi.create_repo(space_sdk="docker")` 점검 결과, 무료 계정(`isPro: False`)에서 비공개·공개 모두 `402 Payment Required` (PRO 구독 필수) 차단 확인.
 - 오너 결정에 따라 원격 HF Space 및 MiniPC 상시 백엔드 배포는 진행하지 않고 로컬 전용(`127.0.0.1:8000` + `localhost:3000`)으로만 운용하기로 확정함.
 - 임시 등록했던 `HyunchanAn/Dental_Panoramic_Reader` GitHub Repository Secrets(`HF_TOKEN`, `HF_SPACE_REPO`) 삭제 정리 및 `261124_1624_HF_Private_Space_Token_and_Deploy_Runbook.md` 보류 사유 기록 완료.
-- 다음 인계 사항: `http://localhost:3000/`에서 1부 체어사이드 UAT(좌표 정합성, DICOM 프리뷰, 임상 UI 컷오프, HiTL SHA-256 차단 게이트) 육안 확인 진행.
+- `HyunchanAn/Dental_Panoramic_Reader#15` 및 `Dental_000#17` 코멘트 보고 후 `Reader#15` `CLOSED` (`NOT_PLANNED`) 종결 완료.
+- `Dental_015/src/components/PanoramaCanvasViewer.tsx` 치아 마우스 호버 포커스 레이어(호버 치아·귀속 병소 최상단 100% 강조, 나머지 14% 반투명 후면 배치) 구현 및 `npm test` (`3 passed`)·`npm run build` 통과.
+- 체어사이드 UAT 육안 검증 완료 (`Dental_015/plans_replies_walkthrough/261125_1709_Chairside_UAT_and_Coordinate_Verification_Plan.md` 기록): 영구치열기 파노라마 오버레이·호버 포커스 정상 확인, 혼합치열기 미맹출 영구치 치배 및 유치(`51~85`) 구분은 `Dental_008` 학습 데이터(성인 영구치 중심) 한계로 확인되어 추후 파인튜닝 과제로 분리.
+- 다음 인계 사항: 추가 소아/혼합치열기 파노라마 학습 데이터 확보 시 `Dental_008` 파인튜닝 검토 (현 로컬 체어사이드 환경 `127.0.0.1:8000` + `localhost:3000` 운용 준비 완료).
