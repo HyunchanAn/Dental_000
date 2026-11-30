@@ -681,3 +681,15 @@
   - 변경된 저장소별 Git 커밋·원격 푸시 및 `Dental_Core v0.2.0` 태그 발행, 원격 GitHub Actions CI 통과 확인 후 해당 GitHub 이슈(`Core#7`, `006#59`, `009#4`, `010#4`, `012#4`, `013#4`, `Reader#21/#22`, `015#4`, `000#19/#18`) 종결 처리.
   - `Dental_Panoramic_Reader#15` 비공개 Hugging Face Space 실배포는 원격 CI 및 최종 확인 이후 `261124_1624` 런북 절차에 따라 진행.
 - 2026-11-26(목) 20:00 예정 체어사이드 UAT·좌표계 검증 및 `Dental_Panoramic_Reader#15` 배포 결정 계획서 작성 완료 (`Dental_015/plans_replies_walkthrough/261125_1709_Chairside_UAT_and_Coordinate_Verification_Plan.md`).
+
+2026-11-27
+- 전 모듈 원격 GitHub Actions CI 통과 확인 및 미커밋 계획/로그 문서(`Dental_015` `4a1a6fb`, `Dental_000` `a1d8817`) 푸시 완료.
+- 로컬 체어사이드 UAT 환경 기동 (`Dental_Panoramic_Reader` `127.0.0.1:8000`, `Dental_015` `localhost:3000`).
+- `Dental_015/src/App.tsx` UI 리팩토링: 개발자/HiTL JSON 도구를 `디버깅 / 개발자 창` 탭으로 분리하고, `파노라마 분석` 화면을 한국어 3단계 워크플로우로 단순화하며, UI 내 API 토큰 설정 기능 추가 (`npm test` 3 passed, `npm run build` 통과).
+
+2026-11-30
+- `Dental_015/src/App.tsx` UI 개선분 커밋(`9ecda20`) 및 원격 푸시 완료.
+- `Dental_Panoramic_Reader#15` Hugging Face Space 배포 검토: 신규 `Write` 권한 토큰 로컬 로그인(`chemahc94`) 후 `HfApi.create_repo(space_sdk="docker")` 점검 결과, 무료 계정(`isPro: False`)에서 비공개·공개 모두 `402 Payment Required` (PRO 구독 필수) 차단 확인.
+- 오너 결정에 따라 원격 HF Space 및 MiniPC 상시 백엔드 배포는 진행하지 않고 로컬 전용(`127.0.0.1:8000` + `localhost:3000`)으로만 운용하기로 확정함.
+- 임시 등록했던 `HyunchanAn/Dental_Panoramic_Reader` GitHub Repository Secrets(`HF_TOKEN`, `HF_SPACE_REPO`) 삭제 정리 및 `261124_1624_HF_Private_Space_Token_and_Deploy_Runbook.md` 보류 사유 기록 완료.
+- 다음 인계 사항: `http://localhost:3000/`에서 1부 체어사이드 UAT(좌표 정합성, DICOM 프리뷰, 임상 UI 컷오프, HiTL SHA-256 차단 게이트) 육안 확인 진행.
