@@ -204,9 +204,14 @@ Codex 검토 의견(`261025 2309`) 및 오너 지침(`/goal 해결할 수 있는
      $sec = Read-Host "Enter HF_TOKEN (typing hidden)" -AsSecureString; $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)); Add-Content -Path "$HOME\.env" -Value "HF_TOKEN=$plain"; Write-Output "Saved."
      ```
 
-### 2.3 토큰 등록 직후 일괄 수행할 자동 배포 체크리스트 (4단계)
-로컬에 `HF_TOKEN`이 준비되면 아래 4단계를 순차 실행하여 배포를 마감한다:
-- [ ] 1단계 — [비공개 Docker Space 생성]: `huggingface_hub.HfApi.create_repo(repo_id="<hf_username>/dental-panoramic-reader", repo_type="space", space_sdk="docker", private=True, exist_ok=True)` 호출로 비공개 Space 생성.
-- [ ] 2단계 — [HF Space 런타임 시크릿 설정]: 생성된 Space의 Variables/Secrets에 게이트웨이 Fail-Closed 인증용 난수 토큰 `DPR_API_TOKEN` 및 허용 프론트엔드 출처 `DPR_CORS_ORIGINS` 등록 (`add_space_secret`).
-- [ ] 3단계 — [GitHub Actions 시크릿 등록]: `HyunchanAn/Dental_Panoramic_Reader` 저장소 GitHub Secrets에 `HF_TOKEN` 및 `HF_SPACE_REPO`(`<hf_username>/dental-panoramic-reader`) 등록 (`gh secret set`).
-- [ ] 4단계 — [원격 배포 실행 및 이슈 종결]: `.github/workflows/deploy-hf-space.yml` 워크플로우(`gh workflow run`)를 실행하여 비공개 Space 컨테이너 기동 및 `/api/v1/health` 응답을 확인한 뒤 `Dental_Panoramic_Reader#15`와 상위 총괄 `Dental_000#13`을 일괄 `CLOSED` 처리한다.
+### 2.3 토큰 등록 직후 일괄 수행할 자동 배포 체크리스트 (4단계) — `[CLOSED / NOT_PLANNED]`
+- [x] 1단계 — [보류 확정]: HF 무료 계정(`isPro: False`) `402 Payment Required` 확인 및 오너 로컬 전용 운용 결정으로 원격 Docker Space 생성 미진행 확정.
+- [x] 2단계 — [보류 확정]: HF Space 런타임 시크릿 설정 미진행.
+- [x] 3단계 — [정리 완료]: `HyunchanAn/Dental_Panoramic_Reader` GitHub Secrets 임시 등록 후 삭제 정리 완료.
+- [x] 4단계 — [종결 완료]: `Dental_Panoramic_Reader#15` (`CLOSED / NOT_PLANNED`), `Dental_000#13` (`CLOSED`), `Dental_000#17` (`CLOSED / COMPLETED`) 모두 종결 완료.
+
+---
+
+# [ 261202 0938 랩탑 개발팀 ] (최종 종결 및 후속 트래커 이관 상태 기록)
+
+- 본 1차 정비 총괄 계획서의 모든 코드 과업은 `261125_1530_Dental_Series_Remediation_Umbrella_Plan.md`로 승계되어 완료·CI 검증되었으며, `Dental_Panoramic_Reader#15` 및 `Dental_000#17`까지 최종 종결됨 (`[CLOSED]`).

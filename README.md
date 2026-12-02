@@ -1,4 +1,4 @@
-﻿![Status](https://img.shields.io/badge/Status-v1.0%20QA%20Verified%20%28UAT%20Ready%29-brightgreen "Status") ![Python](https://img.shields.io/badge/Python-3.10%2B-blue "Python") ![Backend](https://img.shields.io/badge/Backend-YOLOv8%20%2F%20ONNX-red "Backend") ![UI](https://img.shields.io/badge/UI-Streamlit%20%7C%20React-orange "UI") ![License](https://img.shields.io/badge/License-MIT-green "License") ![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD%20Pipeline-passing-brightgreen?logo=github "CI/CD Pipeline")
+﻿![Status](https://img.shields.io/badge/Status-v1.0%20Chairside%20UAT%20Verified-brightgreen "Status") ![Python](https://img.shields.io/badge/Python-3.10%2B-blue "Python") ![Backend](https://img.shields.io/badge/Backend-YOLOv8%20%2F%20ONNX-red "Backend") ![UI](https://img.shields.io/badge/UI-Streamlit%20%7C%20React-orange "UI") ![License](https://img.shields.io/badge/License-MIT-green "License") ![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD%20Pipeline-passing-brightgreen?logo=github "CI/CD Pipeline")
 
 # Dental_000: Centralized QA & Test Orchestration Repository (중앙 집중형 품질 보증 및 통합 검증 관제소)
 
@@ -54,10 +54,10 @@
 > - `Dental_014`: `OsteoMAENet`(`best.pt`)과 하악 하연 형태학적 지표 융합으로 실추론(`ACTIVE_INFERENCE`)을 수행하며, 특이도 한계를 고려해 단독 확진이 아닌 임상 스크리닝 참고 지표로 제공됩니다.
 
 ### 거버넌스 및 릴리스 판정 현황 (Governance & Release Status)
-- 기술 및 정량 감사 상태: `[PASS — ALL CODE-RESOLVABLE P0/P1/P2 ISSUES RESOLVED]`
+- 기술 및 정량 감사 상태: `[PASS — CHAIRSIDE UAT VERIFIED / LOCAL-ONLY OPERATION]`
   - `260928_0312` 가중치 전수 감사에서 제기되었던 `Dental_008` 검증셋 누수(38/38 중복) 및 무치악 Hard Negative 분리는 무누수 507/127 분할 100 에포크 재학습과 독립 홀드아웃(15장) 평가로 완전 해소되어 `[CLOSED]` 처리되었습니다.
-  - `Dental_Panoramic_Reader` API 게이트웨이는 9개 진단 모듈(`008, 002, 012, 010, 003, 009, 013, 014, 011`)의 가중치·준비 상태(`configured/loaded/ready`)와 실행 상태(`moduleExecutionStatus`)를 실시간으로 검증하며, Fail-Closed 토큰 인증 및 인메모리 DICOM PHI 스트리핑을 강제합니다.
-  - `Dental_015` 임상 대시보드는 초기 빈 리포트 분리(`isDemoMode`), 업로드 파일 브라우저 SHA-256 해시 불일치 차단 게이트, 레터박스 종횡비 보존, `uncertain` 치아 수동 FDI 보정 UI, 그리고 치아 연령 추정(`Dental_011`) 및 비상업 연구용 고지 배너를 완비하여 `v1.0 QA Verified (UAT Ready)` 상태로 운영됩니다.
+  - `Dental_Panoramic_Reader` API 게이트웨이는 9개 진단 모듈(`008, 002, 012, 010, 003, 009, 013, 014, 011`)의 가중치·준비 상태(`configured/loaded/ready`)와 실행 상태(`moduleExecutionStatus`)를 실시간으로 검증하며, Fail-Closed 토큰 인증 및 인메모리 DICOM PHI 스트리핑을 강제합니다. 원격 HF Space 배포(`Reader#15`)는 오너 결정으로 보류 종결되어 로컬 전용(`127.0.0.1:8000` + `localhost:3000`)으로 운용합니다.
+  - `Dental_015` 임상 대시보드는 3단계 한국어 임상 화면, `디버깅 / 개발자 창` 분리, 치아 마우스 호버 포커스 레이어, SHA-256 해시 불일치 차단 게이트, 레터박스 종횡비 보존, `uncertain` 치아 수동 FDI 보정 UI를 완비해 `2026-11-30` 영구치열기 체어사이드 UAT 검증을 마쳤습니다. (소아·혼합치열기 치배 및 유치 `51`~`85` 자동 구분 고도화는 `Dental_008#5`에서 후속 관리합니다.)
 
 ---
 

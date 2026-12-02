@@ -696,3 +696,11 @@
 - `Dental_015/src/components/PanoramaCanvasViewer.tsx` 치아 마우스 호버 포커스 레이어(호버 치아·귀속 병소 최상단 100% 강조, 나머지 14% 반투명 후면 배치) 구현 및 `npm test` (`3 passed`)·`npm run build` 통과.
 - 체어사이드 UAT 육안 검증 완료 (`Dental_015/plans_replies_walkthrough/261125_1709_Chairside_UAT_and_Coordinate_Verification_Plan.md` 기록): 영구치열기 파노라마 오버레이·호버 포커스 정상 확인, 혼합치열기 미맹출 영구치 치배 및 유치(`51~85`) 구분은 `Dental_008` 학습 데이터(성인 영구치 중심) 한계로 확인되어 추후 파인튜닝 과제로 분리.
 - 다음 인계 사항: 추가 소아/혼합치열기 파노라마 학습 데이터 확보 시 `Dental_008` 파인튜닝 검토 (현 로컬 체어사이드 환경 `127.0.0.1:8000` + `localhost:3000` 운용 준비 완료).
+
+2026-12-01
+- `.git` 오브젝트 손상 및 이력 분기가 있던 `Dental_002`(`427fd98`), `Dental_006`(`47af6be`), `Dental_008`(`5bd72d4`) 3개 로컬 폴더를 로컬 가중치·데이터(`models/`, `data/`, `ONNX_Backup/`, `runs/`) 손실 없이 원격 `origin/main` 기준으로 완전 복구·재동기화 완료 (18개 전체 저장소 clean 상태 확보).
+
+2026-12-02
+- 미체크/보류 상태였던 계획서 4건(`Dental_015` `261125_1709`, `Dental_Panoramic_Reader` `261124_1624`, `Dental_000` `261025_1810`·`261125_1530`)을 실제 종결/보류 현황(`[CLOSED]`)에 맞게 일괄 갱신.
+- 전 18개 저장소 `README.md` 정밀 점검 후 불일치 3건(`Dental_008/README.md` 영구치열기 학습 범위·`Dental_008#5` 한계 명시, `Dental_000/README.md` `v1.0 Chairside UAT Verified`·로컬 전용 거버넌스 현행화, `Dental_Panoramic_Reader/README.md` 로컬 전용 운용 및 Docker 자산 보존 명시) 업데이트 및 커밋·푸시 완료.
+- 다음 인계 사항: 전 시리즈 18개 저장소 정비 및 문서 마감 완료; 유일한 후속 과제는 `Dental_008#5` (소아·혼합치열기 파노라마 유치/치배 지원).
