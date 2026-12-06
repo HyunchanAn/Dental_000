@@ -707,6 +707,12 @@
 - [메인 워크스테이션] 외부 벤치마크 논문(`Panognostics-Plus`, Saadi et al., *J. Imaging Inform. Med.* 2026-11-05) 분석 및 `Dental_` 시리즈 비교·시사점 보고서(`reports/261130_2337_Panognostics_Plus_Paper_Benchmark_and_Implications.md`) 작성·등록 완료.
 - [메인 워크스테이션] 랩탑 개발팀 요청(`261202 1122`) 1순위 처리 완료: `Dental_Panoramic_Reader` `setup_env.py` 가중치 배치(`Dental_011` `best_hybrid_age_model.onnx`), `api_server.py` 헬스체크 경로 수정 및 E2E 실측 검증(`/api/v1/health` `HEALTHY` `9/9 ONLINE`, `/api/v1/infer` `ageEstimation` 정상 반환) 후 원격 푸시 및 서브모듈 동기화 완료.
 
+2026-12-06
+- [메인 워크스테이션] 외부 벤치마크 논문(`Jundaeng et al., 2025`, *Frontiers in Dental Medicine*, `doi:10.3389/fdmed.2024.1509361`) 분석 보고서(`reports/261206_1052_Jundaeng_2025_Periodontal_Prognostication_ABL_Report.md`) 작성 완료.
+- [메인 워크스테이션] 미반영 외부 논문 2종(`Panognostics-Plus`, `Jundaeng 2025`) 기반 고도화 구현 기획서 및 비판적 검토·작업지시서(`plans_replies_walkthrough/261206_1055_External_Benchmark_Papers_Implementation_Plan.md`) 작성 완료:
+  - 보류 확정(`[DEFERRED]`): `Track A`(상악동 하연 분할 모델 부재로 휴리스틱 오진 위험), `Track B-2`(신규 치주 분할 데이터 미확보).
+  - 랩탑 개발팀 1차 발주(`[READY]`): `Track B-1`(치아별 방사선학적 잠정 치주 예후 연동), `Track C-1`(환자 단위 전체 차트 통합 F1 평가기), `Track C-2`(`Dental_015` 초진 차트 요약 클립보드/CSV/JSON Export).
+
 2026-12-05
 - FDI 기반 시계열 종단 비교(T1 과거 vs T2 현재) 프로토타입 구현 및 검증 완료:
   - `Dental_Panoramic_Reader`: `core/longitudinal.py` (`compare_reports`, `dental_core.longitudinal_compare.v1` 스키마 — 신규 우식·치근단·RBL 진행·신규 치아 상실·신규 수복/임플란트 전이 판정) 및 Fail-Closed 인증 적용 `POST /api/v1/compare` 엔드포인트 추가 (`pytest tests/test_api_and_pipeline.py tests/test_longitudinal.py` `10 passed`).
