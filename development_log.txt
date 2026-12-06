@@ -707,14 +707,18 @@
 - [메인 워크스테이션] 외부 벤치마크 논문(`Panognostics-Plus`, Saadi et al., *J. Imaging Inform. Med.* 2026-11-05) 분석 및 `Dental_` 시리즈 비교·시사점 보고서(`reports/261130_2337_Panognostics_Plus_Paper_Benchmark_and_Implications.md`) 작성·등록 완료.
 - [메인 워크스테이션] 랩탑 개발팀 요청(`261202 1122`) 1순위 처리 완료: `Dental_Panoramic_Reader` `setup_env.py` 가중치 배치(`Dental_011` `best_hybrid_age_model.onnx`), `api_server.py` 헬스체크 경로 수정 및 E2E 실측 검증(`/api/v1/health` `HEALTHY` `9/9 ONLINE`, `/api/v1/infer` `ageEstimation` 정상 반환) 후 원격 푸시 및 서브모듈 동기화 완료.
 
+2026-12-05
+- FDI 기반 시계열 종단 비교(T1 과거 vs T2 현재) 프로토타입 구현 및 검증 완료:
+  - `Dental_Panoramic_Reader`: `core/longitudinal.py` (`compare_reports`, `dental_core.longitudinal_compare.v1` 스키마 — 신규 우식·치근단·RBL 진행·신규 치아 상실·신규 수복/임플란트 전이 판정 + 제1대구치 근원심 폭 기반 상대 확대율 보정 및 초점층 좌우 비대칭 QC `ba23bca`) 및 Fail-Closed 인증 적용 `POST /api/v1/compare` 엔드포인트 추가.
+  - `Dental_015`: `PanoramaCanvasViewer.tsx` 외부 FDI 동기화 호버 및 황금색 근원심 캘리퍼 확장, `LongitudinalCompareView.tsx` 2분할 동기화 비교 뷰어·좌우 확대율 균형 QC 패널·치아별 종단 변화 타임라인·내장 오프라인 데모 모드 구현 (`3d5de93`).
+
 2026-12-06
 - [메인 워크스테이션] 외부 벤치마크 논문(`Jundaeng et al., 2025`, *Frontiers in Dental Medicine*, `doi:10.3389/fdmed.2024.1509361`) 분석 보고서(`reports/261206_1052_Jundaeng_2025_Periodontal_Prognostication_ABL_Report.md`) 작성 완료.
 - [메인 워크스테이션] 미반영 외부 논문 2종(`Panognostics-Plus`, `Jundaeng 2025`) 기반 고도화 구현 기획서 및 비판적 검토·작업지시서(`plans_replies_walkthrough/261206_1055_External_Benchmark_Papers_Implementation_Plan.md`) 작성 완료:
   - 보류 확정(`[DEFERRED]`): `Track A`(상악동 하연 분할 모델 부재로 휴리스틱 오진 위험), `Track B-2`(신규 치주 분할 데이터 미확보).
   - 랩탑 개발팀 1차 발주(`[READY]`): `Track B-1`(치아별 방사선학적 잠정 치주 예후 연동), `Track C-1`(환자 단위 전체 차트 통합 F1 평가기), `Track C-2`(`Dental_015` 초진 차트 요약 클립보드/CSV/JSON Export).
-
-2026-12-05
-- FDI 기반 시계열 종단 비교(T1 과거 vs T2 현재) 프로토타입 구현 및 검증 완료:
-  - `Dental_Panoramic_Reader`: `core/longitudinal.py` (`compare_reports`, `dental_core.longitudinal_compare.v1` 스키마 — 신규 우식·치근단·RBL 진행·신규 치아 상실·신규 수복/임플란트 전이 판정) 및 Fail-Closed 인증 적용 `POST /api/v1/compare` 엔드포인트 추가 (`pytest tests/test_api_and_pipeline.py tests/test_longitudinal.py` `10 passed`).
-  - `Dental_015`: `PanoramaCanvasViewer.tsx` 외부 FDI 동기화 호버 prop 확장, `LongitudinalCompareView.tsx` 2분할 동기화 비교 뷰어·치아별 종단 변화 타임라인·내장 오프라인 데모 모드 구현, `App.tsx` `시계열 비교 (T1 vs T2)` 탭 및 `README.md` 업데이트 (`npm test` `3 passed`, `tsc && vite build` 통과).
-- 다음 인계 사항: 필요 시 로컬 백엔드(`127.0.0.1:8000`) + 프론트엔드(`localhost:3000`) 기동 후 `시계열 비교 (T1 vs T2)` 탭에서 `[종단 비교 데모 보기]` 또는 실제 T1/T2 파노라마 2장으로 동작 확인.
+- [랩탑 개발팀] 1차 발주 3건(`Track B-1`, `C-1`, `C-2`) 구현·검증·원격 푸시 완료:
+  - `Track B-1`: `Dental_Panoramic_Reader@e608f98` (`core/periodontal_risk_gate.py` `classify_tooth_radiographic_prognosis` + `PROVISIONAL_RADIOGRAPHIC_ONLY` 강제, `api_server.py` SSOT 매핑, `pytest 12 passed`) 및 `Dental_015@02ea86f` 잠정 예후 배지 UI 연동.
+  - `Track C-1`: `Dental_000/benchmark_scripts/evaluate_patient_chart_accuracy.py` (FDI/수복물/병소 귀속 F1 및 `overall_chart_f1` CLI·함수) 및 `tests/test_chart_benchmark.py` (`pytest 4 passed`).
+  - `Track C-2`: `Dental_015@02ea86f` (`src/utils/chartExport.mjs` 한국어 초진 차트 요약·CSV·JSON Export, Fail-Closed SHA-256 게이트 및 `[DEMO]` 워터마크 강제, `npm test 6 passed`, `npm run build` 통과).
+  - `261206_1055_External_Benchmark_Papers_Implementation_Plan.md` 하단 완료 보고 기록 완료.

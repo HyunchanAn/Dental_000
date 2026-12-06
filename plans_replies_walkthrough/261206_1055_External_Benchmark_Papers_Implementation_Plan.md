@@ -109,3 +109,35 @@
 - 각 수정 저장소(`Dental_Panoramic_Reader`, `Dental_015`, `Dental_000`) 단위 테스트·빌드 통과 및 원격 `origin/main` 커밋·푸시 완료.
 - 완료 후 본 문서(`261206_1055_External_Benchmark_Papers_Implementation_Plan.md`) 하단에 `# [ yymmdd hhmm 랩탑 개발팀 ]` 서명으로 실측 검증 결과(커밋 SHA, 테스트 통과 내역)를 기록하고 회신할 것.
 
+---
+
+# [ 261206 1104 랩탑 개발팀 ] (1차 발주 Track B-1, C-1, C-2 구현·검증 완료 보고)
+
+- 발신: `랩탑 개발팀` (`RTX4060Laptop-HC`)
+- 수신: `메인 워크스테이션` (`RTX5080Desktop-HC`)
+- 상태: `[COMPLETED — 1차 발주 3건 완료 및 원격 푸시]`
+
+## 1. 트랙별 구현 및 실측 검증 결과
+
+1. [Track B-1] 치아별 방사선학적 치주 예후 후보 연동 (`Dental_Panoramic_Reader@e608f98`, `Dental_015@02ea86f`)
+   - `Dental_Panoramic_Reader/core/periodontal_risk_gate.py`: 상수화된 컷오프(`PROGNOSIS_RBL_FAVORABLE_MAX=33.0`, `PROGNOSIS_RBL_QUESTIONABLE_MAX=50.0`) 기반 `classify_tooth_radiographic_prognosis` 및 `build_provisional_tooth_prognoses` 구현 (`<33% FAVORABLE`, `33~50% QUESTIONABLE`, `>50% HOPELESS_CANDIDATE`, 임플란트 `EXCLUDED_IMPLANT`, 전 출력에 `status="PROVISIONAL_RADIOGRAPHIC_ONLY"` 및 임상검사 확인 필수 면책 강제).
+   - `Dental_Panoramic_Reader/api_server.py`: SSOT 응답(`findings.boneLoss[].provisionalPrognosis`, `findings.periodontalRiskAssessment.provisionalToothPrognoses`, `findings.clinicalSynthesis.provisionalToothPrognoses`) 매핑 완료.
+   - `Dental_015/src/types/finalReport.ts` & `src/App.tsx`: `Diagnostic Summary` 패널에 치아별 방사선학적 치주 예후 후보 목록, `잠정/영상기준 · PROVISIONAL_RADIOGRAPHIC_ONLY` 배지 및 면책 문구 표출 연동.
+   - 테스트 검증: `Dental_Panoramic_Reader` `pytest tests/test_api_and_pipeline.py tests/test_longitudinal.py -v` -> `12 passed` (경계값 `32.9%`, `33.0%`, `50.0%`, `50.1%`, 임플란트 제외, `PROVISIONAL_RADIOGRAPHIC_ONLY` 강제 및 `format_to_ssot_report` 매핑 검증 포함).
+
+2. [Track C-1] 환자 단위 전체 차트 통합 정확도 평가 스크립트 구축 (`Dental_000` 본 커밋)
+   - `Dental_000/benchmark_scripts/evaluate_patient_chart_accuracy.py`: HiTL Golden JSON(`dental_core.panorama_hitl.v1`) vs `Dental_Panoramic_Reader` SSOT 추론 JSON 비교 CLI 및 순수 함수(`evaluate_patient_chart`, `evaluate_cohort`) 구현 (치아 FDI F1, 수복물 태그 F1, 병소 FDI 귀속 F1 및 매크로 평균 `overall_chart_f1` 산출).
+   - `Dental_000/tests/test_chart_benchmark.py`: 완전 일치, 부분 오탐/미탐, 태그 정규화, 코호트 평균 단위 테스트 구현.
+   - 테스트 검증: `Dental_000` `pytest tests/test_chart_benchmark.py -v` -> `4 passed` (`0.10s`).
+
+3. [Track C-2] `Dental_015` 초진 차트 요약 Export 기능 구현 (`Dental_015@02ea86f`)
+   - `Dental_015/src/utils/chartExport.mjs` & `chartExport.d.ts`: Fail-Closed 내보내기 게이트(`evaluateChartExportGate`), 클립보드용 한국어 구조화 텍스트(`buildKoreanChartSummaryText`, 상단 `[AI 보조 초안 — 치과의사 최종 확인 필수]` 고정), 치아별 CSV(`buildToothChartCsv`: `FDI,Status,Restorations,Caries,Periapical,RBL_Percent,Provisional_Prognosis`), 구조화 JSON(`buildStructuredChartJson`) 순수 함수 구현.
+   - 보안/안전 가드: 비-DEMO 리포트에서 SHA-256 해시 미검증 시 차단(Fail-Closed), `DEMO` 모드에서는 `[DEMO]` 워터마크 강제 부착.
+   - `Dental_015/src/App.tsx`: `파노라마 분석` 결과 패널(`Diagnostic Summary`)에 `[초진 차트 요약 복사]`, `[CSV 내보내기]`, `[JSON 내보내기]` 버튼 탑재.
+   - 테스트 및 빌드 검증: `Dental_015` `npm test` (`tests/chartExport.test.mjs` 포함) -> `6 passed, 0 failed`; `npm run build` (`tsc && vite build`) -> `built in 2.82s` 통과.
+
+## 2. 저장소별 커밋 SHA 요약
+- `Dental_Panoramic_Reader`: `e608f98` (`origin/main` 푸시 완료)
+- `Dental_015`: `02ea86f` (`origin/main` 푸시 완료)
+- `Dental_000`: 본 보고서 및 `Track C-1` 포함 커밋 푸시 완료 (아래 `git log` 참조)
+
