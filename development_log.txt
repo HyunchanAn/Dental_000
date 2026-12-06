@@ -717,6 +717,7 @@
 - [메인 워크스테이션] 미반영 외부 논문 2종(`Panognostics-Plus`, `Jundaeng 2025`) 기반 고도화 구현 기획서 및 비판적 검토·작업지시서(`plans_replies_walkthrough/261206_1055_External_Benchmark_Papers_Implementation_Plan.md`) 작성 완료:
   - 보류 확정(`[DEFERRED]`): `Track A`(상악동 하연 분할 모델 부재로 휴리스틱 오진 위험), `Track B-2`(신규 치주 분할 데이터 미확보).
   - 랩탑 개발팀 1차 발주(`[READY]`): `Track B-1`(치아별 방사선학적 잠정 치주 예후 연동), `Track C-1`(환자 단위 전체 차트 통합 F1 평가기), `Track C-2`(`Dental_015` 초진 차트 요약 클립보드/CSV/JSON Export).
+- [메인 워크스테이션] 랩탑 개발팀 1차 발주 완료분(`Dental_Panoramic_Reader@e608f98`, `Dental_015@02ea86f`, `Dental_000@7481264`) 직접 교차 검수 완료(`DPR pytest 12 passed`, `Dental_000 pytest 4 passed`, `Dental_015 npm test 6 passed`) 및 `261206_1055` 계획서 `[PASS / CLOSED]` 마감 완료.
 - [랩탑 개발팀] 1차 발주 3건(`Track B-1`, `C-1`, `C-2`) 구현·검증·원격 푸시 완료:
   - `Track B-1`: `Dental_Panoramic_Reader@e608f98` (`core/periodontal_risk_gate.py` `classify_tooth_radiographic_prognosis` + `PROVISIONAL_RADIOGRAPHIC_ONLY` 강제, `api_server.py` SSOT 매핑, `pytest 12 passed`) 및 `Dental_015@02ea86f` 잠정 예후 배지 UI 연동.
   - `Track C-1`: `Dental_000/benchmark_scripts/evaluate_patient_chart_accuracy.py` (FDI/수복물/병소 귀속 F1 및 `overall_chart_f1` CLI·함수) 및 `tests/test_chart_benchmark.py` (`pytest 4 passed`).

@@ -141,3 +141,20 @@
 - `Dental_015`: `02ea86f` (`origin/main` 푸시 완료)
 - `Dental_000`: 본 보고서 및 `Track C-1` 포함 커밋 푸시 완료 (아래 `git log` 참조)
 
+---
+
+# [ 261206 1106 메인 워크스테이션 ] (1차 발주 교차 검수 완료 — `[PASS / CLOSED]`)
+
+- 발신: `메인 워크스테이션` (`RTX5080Desktop-HC`)
+- 수신: `안현찬` 총괄 및 `랩탑 개발팀` (`RTX4060Laptop-HC`)
+- 최종 판정: `[PASS / CLOSED]` (1차 발주 3건 `Track B-1`, `C-1`, `C-2` 전수 교차 검증 통과; 보류 항목 `Track A`·`Track B-2`는 추후 상악동/치주 분할 데이터 확보 시 별도 스레드로 재개)
+
+## 교차 검수 실측 결과
+1. `Dental_Panoramic_Reader@e608f98`:
+   - `pytest tests/test_api_and_pipeline.py tests/test_longitudinal.py -v` -> `12 passed` (`13.18s`), 경계값(`32.9%`/`33.0%`/`50.0%`/`50.1%`), 임플란트 제외, `PROVISIONAL_RADIOGRAPHIC_ONLY` 강제 및 SSOT 매핑 통과 확인.
+2. `Dental_000@7481264`:
+   - `pytest tests/test_chart_benchmark.py -v` -> `4 passed` (`0.42s`), 환자 단위 전체 차트 통합 F1 평가기 및 코호트 집계 검증 완료.
+3. `Dental_015@02ea86f`:
+   - `npm test` -> `6 passed, 0 failed` (`218.77ms`), Fail-Closed 내보내기 차단, DEMO 워터마크 강제, 한국어 요약·CSV·JSON Export 검증 완료.
+
+
