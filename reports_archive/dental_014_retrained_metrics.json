@@ -1,0 +1,104 @@
+{
+  "model": "OsteoMAENet (ImageNet-1K ViT-B/16 Warm-Start)",
+  "device": "NVIDIA GeForce RTX 5080",
+  "best_epoch": 8,
+  "epochs": 24,
+  "checkpoint_sha256": "2b69ad5b8eb1a4379cbb7ecf9184a56f6100eb36ca19083c4f377fbc3eb4ecc7",
+  "split_counts": {
+    "train": {
+      "0": 118,
+      "1": 392,
+      "2": 180
+    },
+    "val": {
+      "0": 26,
+      "1": 84,
+      "2": 39
+    },
+    "test": {
+      "0": 26,
+      "1": 84,
+      "2": 39
+    }
+  },
+  "baseline_holdout_test": {
+    "accuracy": 0.3691,
+    "macro_f1": 0.3055,
+    "c1_normal_recall_specificity": 0.0769,
+    "c2_osteopenia_recall": 0.2619,
+    "c3_osteoporosis_recall_sensitivity": 0.7949,
+    "c3_vs_nonc3_sensitivity": 0.7949,
+    "c3_vs_nonc3_specificity": 0.2909,
+    "confusion_matrix": [
+      [
+        2,
+        3,
+        21
+      ],
+      [
+        5,
+        22,
+        57
+      ],
+      [
+        4,
+        4,
+        31
+      ]
+    ]
+  },
+  "retrained_val": {
+    "accuracy": 0.6577,
+    "macro_f1": 0.6543,
+    "c1_normal_recall_specificity": 0.8462,
+    "c2_osteopenia_recall": 0.5833,
+    "c3_osteoporosis_recall_sensitivity": 0.6923,
+    "c3_vs_nonc3_sensitivity": 0.6923,
+    "c3_vs_nonc3_specificity": 0.8545,
+    "confusion_matrix": [
+      [
+        22,
+        4,
+        0
+      ],
+      [
+        19,
+        49,
+        16
+      ],
+      [
+        2,
+        10,
+        27
+      ]
+    ]
+  },
+  "retrained_holdout_test": {
+    "accuracy": 0.5503,
+    "macro_f1": 0.5265,
+    "c1_normal_recall_specificity": 0.5385,
+    "c2_osteopenia_recall": 0.5595,
+    "c3_osteoporosis_recall_sensitivity": 0.5385,
+    "c3_vs_nonc3_sensitivity": 0.5385,
+    "c3_vs_nonc3_specificity": 0.8545,
+    "confusion_matrix": [
+      [
+        14,
+        11,
+        1
+      ],
+      [
+        22,
+        47,
+        15
+      ],
+      [
+        4,
+        14,
+        21
+      ]
+    ]
+  },
+  "selected_run": "Run4_ImageNet_Regularized",
+  "selected_checkpoint": "C:\\Users\\sg\\.cache\\dental_014_brar_split\\best_retrained_v4_regularized.pt"
+}

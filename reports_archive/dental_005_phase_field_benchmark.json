@@ -1,0 +1,13 @@
+{
+  "benchmark_type": "synthetic_fuzzy_caries_30_cases",
+  "coarse_mean": {
+    "dice": 0.752,
+    "iou": 0.6036,
+    "boundary_f1": 0.0
+  },
+  "allen_cahn_refined_mean": {
+    "dice": 0.9521,
+    "iou": 0.9095,
+    "boundary_f1": 0.9343
+  }
+}

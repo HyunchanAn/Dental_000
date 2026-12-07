@@ -718,6 +718,13 @@
   - 보류 확정(`[DEFERRED]`): `Track A`(상악동 하연 분할 모델 부재로 휴리스틱 오진 위험), `Track B-2`(신규 치주 분할 데이터 미확보).
   - 랩탑 개발팀 1차 발주(`[READY]`): `Track B-1`(치아별 방사선학적 잠정 치주 예후 연동), `Track C-1`(환자 단위 전체 차트 통합 F1 평가기), `Track C-2`(`Dental_015` 초진 차트 요약 클립보드/CSV/JSON Export).
 - [메인 워크스테이션] 랩탑 개발팀 1차 발주 완료분(`Dental_Panoramic_Reader@e608f98`, `Dental_015@02ea86f`, `Dental_000@7481264`) 직접 교차 검수 완료(`DPR pytest 12 passed`, `Dental_000 pytest 4 passed`, `Dental_015 npm test 6 passed`) 및 `261206_1055` 계획서 `[PASS / CLOSED]` 마감 완료.
+
+2026-12-08
+- [메인 워크스테이션] 랩탑 개발팀 이관 요청(`261208 0006`) 4대 과제 오버나이트 실행 및 검증 완료:
+  - 1. [1순위 `Dental_008#5` 선행 준비 완료]: Figshare `Dental_dataset.zip` 소아 파노라마 293장 중 SHA-256 중복 100장을 제거하여 고유 193장 선별 및 매니페스트(`reports_archive/dental_008_pediatric_figshare_manifest.csv`) 보존. `Dental_008/scripts/sam_pediatric_labeler.py` (3클래스 `permanent_erupted` / `deciduous` / `tooth_germ` 반자동 `SAM` 점 클릭 라벨러) 구현 및 초기 Seed 20장 기존 모델 초벌 추론(`D:\Dental_Work\Dental_008_pediatric\seed20_prelabels`) 완료 (원장님 Seed 20장 검수 후 즉시 `RTX 5080` 파인튜닝 착수 대기).
+  - 2. [2순위 `Dental_014#6` 재학습·배포·종결(`CLOSED`) 완료]: `loss.py` 48행 Ordinal 손실 부호 역전 버그 수정 + `inference.py` ImageNet 정규화 누락 수정 + BRAR 988장 환자 단위 무누수 3-Way 분할(`Train 690 / Val 149 / Holdout Test 149`, 교집합 0건, `reports_archive/dental_014_brar_leak_free_manifest.csv`) + ImageNet-1K `ViT-B/16` 가중치 무변경 이식 `RTX 5080` 재학습 완주(`reports_archive/dental_014_retrained_metrics.json`). Unseen Holdout Test(`n=149`) 기준 Acc `36.91% -> 55.03%`, Macro-F1 `0.3055 -> 0.5256`, 정상(`C1`) 특이도 `7.69% (기존 Round 3 17.6%) -> 53.85%`, C3 이진 특이도 `85.45%`, C1 -> C3 극단 오진 단 1건(`3.8%`) 달성. 신규 `best.pt`(`2b69ad5b...`) Hugging Face(`chemahc94/Dental_014`) 업로드, `Dental_Panoramic_Reader/weights_manifest.yaml` SHA-256 갱신, `README.md` 현행화 및 `Dental_014#6` `CLOSED` 완료.
+  - 3. [3순위 `Dental_001#13` 현황 점검]: `v2_optimization_plan.md` 1~3단계(`best_cvm_v2_768px.pth`, Valid Kappa `0.6123`)는 이미 종결되었으며 추가 외부 세팔로 데이터 확보 후 재학습 대기 상태로 이슈 코멘트 기록.
+  - 4. [4순위 `Dental_005#6` Phase-Field 1차 구현 및 검증]: `Dental_005/src/alphadent/phase_field_refiner.py` (Energy-Stable Semi-Implicit Allen-Cahn PDE 후처리) 및 단위 테스트(`2 passed`), 흐릿한 우식 경계 합성 30례 정량 비교(`reports_archive/dental_005_phase_field_benchmark.json`: Dice `0.7520 -> 0.9521`, IoU `0.6036 -> 0.9095`, Boundary F1 `0.0000 -> 0.9343`) 완료.
 - [랩탑 개발팀] 1차 발주 3건(`Track B-1`, `C-1`, `C-2`) 구현·검증·원격 푸시 완료:
   - `Track B-1`: `Dental_Panoramic_Reader@e608f98` (`core/periodontal_risk_gate.py` `classify_tooth_radiographic_prognosis` + `PROVISIONAL_RADIOGRAPHIC_ONLY` 강제, `api_server.py` SSOT 매핑, `pytest 12 passed`) 및 `Dental_015@02ea86f` 잠정 예후 배지 UI 연동.
   - `Track C-1`: `Dental_000/benchmark_scripts/evaluate_patient_chart_accuracy.py` (FDI/수복물/병소 귀속 F1 및 `overall_chart_f1` CLI·함수) 및 `tests/test_chart_benchmark.py` (`pytest 4 passed`).
