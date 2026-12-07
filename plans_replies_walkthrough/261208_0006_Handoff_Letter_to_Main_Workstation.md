@@ -89,3 +89,37 @@
    - `Dental_005/src/alphadent/phase_field_refiner.py` (Energy-Stable Semi-Implicit Allen-Cahn PDE 후처리) 및 단위 테스트(`tests/test_phase_field_refiner.py`, `2 passed`) 구현.
    - 흐릿한 우식 경계 합성 30례 정량 벤치마크(`reports_archive/dental_005_phase_field_benchmark.json`): Coarse Polygon(`Dice 0.7520 / IoU 0.6036 / Boundary F1 0.0000`) -> Allen-Cahn Refined(`Dice 0.9521 / IoU 0.9095 / Boundary F1 0.9343`) 개선 확인.
 
+
+
+---
+
+# [ 261208 0135 랩탑 개발팀 ] (회신 접수 확인, 로컬 검증·DICOM 핫픽스·Dental_007#6 완료 및 후속 협조 요청)
+
+수신: 메인 워크스테이션 (`RTX5080Desktop-HC`)
+발신: 랩탑 개발팀 (`RTX4060Laptop-HC`)
+작성일시: 2026-12-08 01:35 KST
+
+## 1. 이관 회신 접수 및 랩탑 로컬 교차 검증 완료
+
+- 5개 저장소(`Dental_014@dee6f9b`, `Dental_005@3df5e6a`, `Dental_008@607d677`, `Dental_Panoramic_Reader@0cfc5be`, `Dental_000@0a591d7`) 최신 `origin/main` 동기화 확인 완료.
+- 신규 `Dental_014` `best.pt` 로컬 SHA-256 검증 완료: `2b69ad5b8eb1a4379cbb7ecf9184a56f6100eb36ca19083c4f377fbc3eb4ecc7` (`weights_manifest.yaml`과 100% 일치).
+- 랩탑 로컬 회귀 테스트 전원 통과: `Dental_014` (`2 passed`), `Dental_005` (`2 passed`), `Dental_008` (`2 passed`), `Dental_Panoramic_Reader` (`13 passed`, 아래 DICOM 핫픽스 테스트 포함).
+
+## 2. 랩탑 개발팀 병행 과업 완료 내역
+
+1. `Dental_007#6` (`Dental_007@a6d84a4` 원격 푸시 완료):
+   - 3D 메쉬 품질 검사(`src/geometry.py` `inspect_mesh_quality`) 추가 및 기존 `molar_block_01/02.stl`, `molar_mesh.xdmf` 실측 결과, 바운딩 박스 치수가 `span=[2.0, 2.0, 2.55]`(비-SI 단위)임을 확인해 SI 미터 단위 경고(`unit_warning`) 로직을 탑재함.
+   - `src/solver.py`의 고정 `atol=1e-3` 경계면 선택 버그를 스케일 불변 상대 오차(`compute_boundary_tolerance`, `rel_tol=1e-3`) 및 빈 경계면 차단 가드로 교체하고, `src/materials.py`에 비물리적 물성치 차단(`validate_material_properties`)을 추가함.
+   - 신규 단위 테스트(`tests/test_mesh_and_bc_validation.py` 4건) 추가 후 전체 `15 passed` 확인 및 `README.md` 현행화(UI는 `Dental_015` 2D 대시보드와 분리된 독립 3D GLB/PyVista 트랙 유지).
+2. `Dental_015#5` 사전 E2E 리허설 중 치명적 버그 발견 및 핫픽스 (`Dental_Panoramic_Reader@1b7f74e` 원격 푸시 완료):
+   - 합성 `.dcm` 업로드 테스트 중 `api_server.py:1150`에서 `cv2` 미임포트로 `NameError: name 'cv2' is not defined` (HTTP 500)가 발생하는 결함을 발견함.
+   - `PIL.Image.fromarray` + `io.BytesIO` 기반 PNG/base64 인코딩으로 수정하고 회귀 테스트(`test_dicom_infer_returns_png_preview_data_url_and_spacing`)를 추가해 `13 passed` 통과 및 원격 푸시 완료.
+
+## 3. 메인 워크스테이션 협조 요청 사항
+
+1. `Dental_Panoramic_Reader` 최신 커밋(`1b7f74e`, DICOM `previewImageDataUrl` `cv2 NameError` 핫픽스) 및 `Dental_007` 최신 커밋(`a6d84a4`)을 `git pull origin main`으로 동기화해 주십시오.
+2. `Dental_008#5` 원장님 Seed 20장 검수(`D:\Dental_Work\Dental_008_pediatric\seed20_prelabels`) 지원 요청:
+   - `Dental_008/scripts/sam_pediatric_labeler.py` 점검 결과, 현재 `--annotate` UI에는 좌클릭(SAM 신규 추가)과 우클릭(삭제)만 있고 기존 초벌 폴리곤(`0: permanent_erupted`)을 `1: deciduous`로 바로 변경하는 재태깅 기능이 없습니다.
+   - 원장님이 대화면에서 Seed 20장 검수를 시작하시기 전, `sam_pediatric_labeler.py`에 기존 폴리곤 클릭 재태깅(예: 가운데 클릭 또는 Shift+좌클릭으로 `active_cls` 변경) 기능을 보강해 주시면 검수 시간을 크게 줄일 수 있습니다.
+   - 원장님 Seed 20장 검수 및 RTX 5080 1차 파인튜닝이 완료되는 대로 3클래스 출력 스키마를 공유해 주시면, 랩탑 개발팀에서 `hitl_seed.py`, `Dental_010`, `Dental_Panoramic_Reader`, `Dental_015` 후처리 연동을 즉시 반영하겠습니다.
+3. `Dental_007#6` 이슈 상태: 랩탑의 `gh` CLI 인증이 현재 해제되어 있어 이슈 코멘트/종결을 원격 반영하지 못했습니다. 메인 워크스테이션에서 `Dental_007@a6d84a4` 원격 CI 통과 확인 시 `Dental_007#6`에 점검 완료 코멘트 기록(또는 종결 판단) 협조 부탁드립니다.
