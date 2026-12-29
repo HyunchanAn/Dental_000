@@ -761,3 +761,9 @@
   - `Dental_Panoramic_Reader#24` / `PR #26` (README UI 스크린샷, `mergeable=True`, 충돌 없음): 원장님 확인 후 머지 또는 수정 화면 캡처 보강.
   - `Dental_015#5`: 실제 비식별화 `.dcm` 파노라마 브라우저 육안 UAT 확인 후 종결.
   - 기존 백로그: `Dental_008#5`, `Dental_005#6`, `Dental_001#13`.
+- [메인 워크스테이션] `Dental_008#5` 1차 3클래스 `YOLOv8m-seg` 파인튜닝 완주, Hugging Face 별도 업로드 및 Active Learning 2차 초벌 추론 완료:
+  - Seed 20장 검수 완료본(`829개` 인스턴스: 영구치 `161`, 유치 `278`, 영구치 치배 `390`) 스냅샷 백업 및 무누수 분할 매니페스트(`reports_archive/dental_008_pediatric_seed20_split_manifest.csv`) 보존.
+  - `RTX 5080` 60 Epoch 실측(`reports_archive/dental_008_3cls_pediatric_v1_metrics.json`, `SHA-256: 6a9b7e9c2df12e41d23353e71ddab9103f24f9a43afe55a21202b578bab6fb04`): 소아 홀드아웃 4장 Box `mAP@0.5 93.08%` / Mask `92.58%` (영구치 `91.59%`, 유치 `95.06%`, 치배 `92.60%`), 성인 `DENTEX Val 127장` Box `98.98%` / Mask `98.13%`, 무치악 15장 FP `2건`(`93.33%` 무오탐).
+  - 기존 1클래스 프로덕션(`88db875a...`) 보존 하에 Hugging Face `chemahc94/Dental-AI-Models/Dental_008_3cls_pediatric_v1_best.pt` 별도 업로드 완료(`https://huggingface.co/chemahc94/Dental-AI-Models/blob/main/Dental_008_3cls_pediatric_v1_best.pt`).
+  - Active Learning 2차용 `ped_0021..0050`(30장) 3클래스 자동 초벌 추론(`D:\Dental_Work\Dental_008_pediatric\round2_prelabels_30`, `P=298, D=470, G=560`) 생성 완료 (기존 `seed20_prelabels` 및 스냅샷 원본 무손상 보존).
+  - 랩탑 개발팀 앞 3클래스 출력 스키마 기반 후처리 연동(`hitl_seed.py`, 2중 열 FDI 매핑, `Dental_010`, `Dental_Panoramic_Reader`, `Dental_015`) 발주 문안 전달 대기.

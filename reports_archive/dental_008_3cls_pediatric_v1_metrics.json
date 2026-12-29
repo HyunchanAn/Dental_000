@@ -1,0 +1,51 @@
+{
+  "model": "YOLOv8m-seg 3-class (pediatric v1 candidate)",
+  "classes": [
+    "permanent_erupted",
+    "deciduous",
+    "tooth_germ"
+  ],
+  "checkpoint_path": "C:\\Users\\sg\\.cache\\dentex_dataset\\runs\\segment\\yolov8m_seg_3cls_pediatric_v1\\weights\\best.pt",
+  "checkpoint_sha256": "6a9b7e9c2df12e41d23353e71ddab9103f24f9a43afe55a21202b578bab6fb04",
+  "dentex_val_127_regression": {
+    "box_precision": 0.9869,
+    "box_recall": 0.9886,
+    "box_map50": 0.9898,
+    "box_map50_95": 0.59,
+    "mask_precision": 0.9742,
+    "mask_recall": 0.9758,
+    "mask_map50": 0.9813,
+    "mask_map50_95": 0.548
+  },
+  "pediatric_holdout_val_4": {
+    "box_precision": 0.8438,
+    "box_recall": 0.9038,
+    "box_map50": 0.9308,
+    "box_map50_95": 0.6393,
+    "mask_precision": 0.8574,
+    "mask_recall": 0.8913,
+    "mask_map50": 0.9258,
+    "mask_map50_95": 0.5622,
+    "per_class_map50": {
+      "permanent_erupted": {
+        "box_map50": 0.9159,
+        "mask_map50": 0.9343
+      },
+      "deciduous": {
+        "box_map50": 0.9506,
+        "mask_map50": 0.9198
+      },
+      "tooth_germ": {
+        "box_map50": 0.926,
+        "mask_map50": 0.9234
+      }
+    }
+  },
+  "edentulous_holdout_15_conf025": {
+    "total_fp": 2,
+    "avg_fp_per_image": 0.1333,
+    "zero_fp_images": 14,
+    "total_images": 15,
+    "zero_fp_rate": 0.9333
+  }
+}
